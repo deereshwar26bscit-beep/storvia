@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/traditional_arts_seed.dart';
+import 'heritage_photo.dart';
 
 /// Displays a horizontal shelf of traditional arts, dances, and handicrafts
 /// with an interactive detail sheet.
@@ -61,6 +62,15 @@ class TraditionalArtsSection extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 14),
+              HeritagePhoto(
+                imageUrl: art.imageUrl,
+                height: 170,
+                width: double.infinity,
+                fallbackColor: art.accentColor,
+                fallbackIcon: art.icon,
+                borderRadius: BorderRadius.circular(14),
               ),
               const SizedBox(height: 16),
               Text(
@@ -129,7 +139,7 @@ class TraditionalArtsSection extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         SizedBox(
-          height: 205,
+          height: 256,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -141,6 +151,7 @@ class TraditionalArtsSection extends StatelessWidget {
                 width: 260,
                 child: Card(
                   elevation: 0,
+                  clipBehavior: Clip.antiAlias,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(18),
                     side: BorderSide(
@@ -150,73 +161,103 @@ class TraditionalArtsSection extends StatelessWidget {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(18),
                     onTap: () => _openArtDetail(context, art),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Stack(
+                          children: [
+                            HeritagePhoto(
+                              imageUrl: art.imageUrl,
+                              height: 100,
+                              width: double.infinity,
+                              fallbackColor: art.accentColor,
+                              fallbackIcon: art.icon,
+                              enableFullScreen: false,
+                              cacheWidth: 520,
+                            ),
+                            Positioned.fill(
+                              child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  color: art.accentColor.withValues(alpha: 0.14),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Icon(art.icon,
-                                    color: art.accentColor, size: 20),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  art.categoryLabel,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: art.accentColor,
-                                    fontWeight: FontWeight.w600,
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.transparent,
+                                      Colors.black.withValues(alpha: 0.58),
+                                    ],
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            art.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          Expanded(
-                            child: Text(
-                              art.summary,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                                height: 1.4,
+                            Positioned(
+                              left: 12,
+                              right: 12,
+                              bottom: 8,
+                              child: Row(
+                                children: [
+                                  Icon(art.icon, color: Colors.white, size: 16),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      art.categoryLabel,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelMedium?.copyWith(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'Explore art',
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: art.accentColor,
-                                  fontWeight: FontWeight.w700,
+                          ],
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  art.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 4),
-                              Icon(Icons.arrow_forward_rounded,
-                                  size: 14, color: art.accentColor),
-                            ],
+                                const SizedBox(height: 5),
+                                Expanded(
+                                  child: Text(
+                                    art.summary,
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                      height: 1.38,
+                                    ),
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    Text(
+                                      'Explore art',
+                                      style: theme.textTheme.labelMedium?.copyWith(
+                                        color: art.accentColor,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Icon(Icons.arrow_forward_rounded,
+                                        size: 14, color: art.accentColor),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

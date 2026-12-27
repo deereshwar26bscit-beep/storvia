@@ -10,6 +10,7 @@ class FamousPersonalityItem {
   final List<String> contributions;
   final Color accentColor;
   final IconData icon;
+  final String imageUrl;
 
   const FamousPersonalityItem({
     required this.id,
@@ -20,6 +21,7 @@ class FamousPersonalityItem {
     required this.contributions,
     required this.accentColor,
     required this.icon,
+    required this.imageUrl,
   });
 }
 
@@ -40,6 +42,7 @@ class FamousPersonalitiesSeed {
       ],
       accentColor: Color(0xFF9E3B24),
       icon: Icons.menu_book_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80',
     ),
     FamousPersonalityItem(
       id: 'person_raja_raja_chola',
@@ -55,6 +58,7 @@ class FamousPersonalitiesSeed {
       ],
       accentColor: Color(0xFFC8963E),
       icon: Icons.castle_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80',
     ),
     FamousPersonalityItem(
       id: 'person_tagore',
@@ -70,6 +74,7 @@ class FamousPersonalitiesSeed {
       ],
       accentColor: Color(0xFF2B4570),
       icon: Icons.music_note_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=700&q=80',
     ),
     FamousPersonalityItem(
       id: 'person_rukmini_devi',
@@ -85,6 +90,7 @@ class FamousPersonalitiesSeed {
       ],
       accentColor: Color(0xFF6B3E6E),
       icon: Icons.theater_comedy_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80',
     ),
   ];
 }

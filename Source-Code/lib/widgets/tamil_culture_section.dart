@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../data/heritage_photos_map.dart';
 import '../data/tamil_culture_seed.dart';
+import 'heritage_photo.dart';
 import '../models/heritage_item.dart';
 import '../theme/storiva_theme.dart';
 
@@ -122,7 +124,7 @@ class _TamilCultureSectionState extends State<TamilCultureSection> {
 
         // Celebration Cards
         SizedBox(
-          height: 218,
+          height: 274,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: celebrations.length,
@@ -136,24 +138,37 @@ class _TamilCultureSectionState extends State<TamilCultureSection> {
                 width: 274,
                 child: Card(
                   margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => widget.onOpenStory(item),
                     borderRadius: BorderRadius.circular(16),
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Stack(
+                          children: [
+                            HeritagePhoto(
+                              imageUrl: HeritagePhotosMap.urlFor(item),
+                              height: 98,
+                              width: double.infinity,
+                              fallbackColor: accent,
+                              fallbackIcon: item.category.icon,
+                              enableFullScreen: false,
+                              cacheWidth: 540,
+                            ),
+                            Positioned(
+                              top: 8,
+                              left: 8,
+                              right: 48,
+                              child: Align(
+                                alignment: Alignment.centerLeft,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 10,
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: accent.withValues(alpha: 0.14),
+                                    color: Colors.black.withValues(alpha: 0.62),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(
@@ -161,77 +176,94 @@ class _TamilCultureSectionState extends State<TamilCultureSection> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: theme.textTheme.labelSmall?.copyWith(
-                                      color: accent,
+                                      color: Colors.white,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              IconButton(
-                                visualDensity: VisualDensity.compact,
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                                onPressed: () =>
-                                    widget.onToggleBookmark(item.id),
-                                icon: Icon(
-                                  isBookmarked
-                                      ? Icons.bookmark_rounded
-                                      : Icons.bookmark_border_rounded,
-                                  size: 20,
-                                  color: isBookmarked
-                                      ? accent
-                                      : theme.colorScheme.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            item.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontFamily: 'serif',
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          Expanded(
-                            child: Text(
-                              item.summary,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                                height: 1.35,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              Icon(
-                                item.category.icon,
-                                size: 14,
-                                color: accent,
-                              ),
-                              const SizedBox(width: 5),
-                              Expanded(
-                                child: Text(
-                                  item.highlights.first,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: accent,
-                                    fontWeight: FontWeight.w600,
+                            Positioned(
+                              top: 4,
+                              right: 4,
+                              child: Material(
+                                color: Colors.black.withValues(alpha: 0.45),
+                                shape: const CircleBorder(),
+                                child: IconButton(
+                                  visualDensity: VisualDensity.compact,
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
+                                  onPressed: () =>
+                                      widget.onToggleBookmark(item.id),
+                                  icon: Icon(
+                                    isBookmarked
+                                        ? Icons.bookmark_rounded
+                                        : Icons.bookmark_border_rounded,
+                                    size: 19,
+                                    color: isBookmarked
+                                        ? const Color(0xFFD4AF37)
+                                        : Colors.white,
                                   ),
                                 ),
                               ),
-                            ],
+                            ),
+                          ],
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.all(13),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    fontFamily: 'serif',
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Expanded(
+                                  child: Text(
+                                    item.summary,
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                      height: 1.35,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      item.category.icon,
+                                      size: 14,
+                                      color: accent,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Expanded(
+                                      child: Text(
+                                        item.highlights.first,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style:
+                                            theme.textTheme.labelSmall?.copyWith(
+                                          color: accent,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

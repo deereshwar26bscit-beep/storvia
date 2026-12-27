@@ -10,6 +10,7 @@ class TraditionalFoodItem {
   final List<String> highlights;
   final Color accentColor;
   final IconData icon;
+  final String imageUrl;
 
   const TraditionalFoodItem({
     required this.id,
@@ -20,6 +21,7 @@ class TraditionalFoodItem {
     required this.highlights,
     required this.accentColor,
     required this.icon,
+    required this.imageUrl,
   });
 }
 
@@ -40,6 +42,7 @@ class TraditionalFoodSeed {
       ],
       accentColor: Color(0xFF3E6B48),
       icon: Icons.eco_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80',
     ),
     TraditionalFoodItem(
       id: 'food_tiffin',
@@ -55,6 +58,7 @@ class TraditionalFoodSeed {
       ],
       accentColor: Color(0xFFC8963E),
       icon: Icons.coffee_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80',
     ),
     TraditionalFoodItem(
       id: 'food_biryani',
@@ -70,6 +74,7 @@ class TraditionalFoodSeed {
       ],
       accentColor: Color(0xFF9E3B24),
       icon: Icons.rice_bowl_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80',
     ),
     TraditionalFoodItem(
       id: 'food_thali',
@@ -85,6 +90,7 @@ class TraditionalFoodSeed {
       ],
       accentColor: Color(0xFF2B4570),
       icon: Icons.restaurant_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80',
     ),
   ];
 }

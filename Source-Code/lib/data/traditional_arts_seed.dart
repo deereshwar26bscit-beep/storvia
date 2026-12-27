@@ -10,6 +10,7 @@ class TraditionalArtItem {
   final List<String> details;
   final Color accentColor;
   final IconData icon;
+  final String imageUrl;
 
   const TraditionalArtItem({
     required this.id,
@@ -20,6 +21,7 @@ class TraditionalArtItem {
     required this.details,
     required this.accentColor,
     required this.icon,
+    required this.imageUrl,
   });
 }
 
@@ -40,6 +42,7 @@ class TraditionalArtsSeed {
       ],
       accentColor: Color(0xFF9E3B24),
       icon: Icons.accessibility_new_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80',
     ),
     TraditionalArtItem(
       id: 'art_folk_dances',
@@ -55,6 +58,7 @@ class TraditionalArtsSeed {
       ],
       accentColor: Color(0xFFC8963E),
       icon: Icons.celebration_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=700&q=80',
     ),
     TraditionalArtItem(
       id: 'art_handicrafts',
@@ -70,6 +74,7 @@ class TraditionalArtsSeed {
       ],
       accentColor: Color(0xFF2B4570),
       icon: Icons.palette_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80',
     ),
     TraditionalArtItem(
       id: 'art_handloom',
@@ -85,6 +90,7 @@ class TraditionalArtsSeed {
       ],
       accentColor: Color(0xFF6B3E6E),
       icon: Icons.texture_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80',
     ),
   ];
 }

@@ -10,6 +10,7 @@ class HistoricalPlaceItem {
   final List<String> highlights;
   final Color accentColor;
   final IconData icon;
+  final String imageUrl;
 
   const HistoricalPlaceItem({
     required this.id,
@@ -20,6 +21,7 @@ class HistoricalPlaceItem {
     required this.highlights,
     required this.accentColor,
     required this.icon,
+    required this.imageUrl,
   });
 }
 
@@ -40,6 +42,7 @@ class HistoricalPlacesSeed {
       ],
       accentColor: Color(0xFF9E3B24),
       icon: Icons.account_balance_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=700&q=80',
     ),
     HistoricalPlaceItem(
       id: 'place_brihadeeswarar',
@@ -55,6 +58,7 @@ class HistoricalPlacesSeed {
       ],
       accentColor: Color(0xFFC8963E),
       icon: Icons.temple_hindu_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80',
     ),
     HistoricalPlaceItem(
       id: 'place_hampi',
@@ -70,6 +74,7 @@ class HistoricalPlacesSeed {
       ],
       accentColor: Color(0xFF2B4570),
       icon: Icons.landscape_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1600100397608-e4b4f0b17b7b?auto=format&fit=crop&w=700&q=80',
     ),
     HistoricalPlaceItem(
       id: 'place_konark',
@@ -85,6 +90,7 @@ class HistoricalPlacesSeed {
       ],
       accentColor: Color(0xFF8C4A27),
       icon: Icons.wb_sunny_rounded,
+      imageUrl: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=80',
     ),
   ];
 }
