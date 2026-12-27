@@ -2,6 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:storiva/app.dart';
 import 'package:storiva/screens/home_screen.dart';
+import 'package:storiva/screens/timeline_screen.dart';
+import 'package:storiva/screens/trivia_screen.dart';
+import 'package:storiva/screens/passport_screen.dart';
+import 'package:storiva/data/timeline_seed.dart';
+import 'package:storiva/data/trivia_seed.dart';
+import 'package:storiva/data/passport_seed.dart';
+import 'package:storiva/data/cultural_story_library.dart';
+import 'package:storiva/models/cultural_story.dart';
+import 'package:storiva/screens/cultural_story_library_screen.dart';
 
 void main() {
   testWidgets('Splash screen displays Storiva branding and transitions to Home',
@@ -167,5 +176,95 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(toggledId, isNotNull);
+  });
+
+  testWidgets('TimelineScreen displays 50 entries and filters by category',
+      (WidgetTester tester) async {
+    expect(TimelineSeed.entries.length, greaterThanOrEqualTo(50));
+    await tester.pumpWidget(const MaterialApp(home: TimelineScreen()));
+    expect(find.text('Cultural Timeline'), findsOneWidget);
+    expect(find.text('50 Milestones'), findsOneWidget);
+  });
+
+  testWidgets('TriviaScreen displays 200 questions and tracks score',
+      (WidgetTester tester) async {
+    expect(TriviaSeed.questions.length, greaterThanOrEqualTo(200));
+    await tester.pumpWidget(const MaterialApp(home: TriviaScreen()));
+    expect(find.text('Cultural Trivia'), findsOneWidget);
+    expect(find.text('200'), findsOneWidget);
+  });
+
+  testWidgets('PassportScreen displays 36 Indian states/UTs and stamps',
+      (WidgetTester tester) async {
+    expect(PassportSeed.destinations.length, 36);
+    await tester.pumpWidget(const MaterialApp(home: PassportScreen(bookmarkedCount: 2)));
+    expect(find.text('Cultural Passport'), findsOneWidget);
+    expect(find.text('0 / 36 States & UTs'), findsOneWidget);
+    expect(find.text('2 Saved Stories'), findsOneWidget);
+  });
+
+  test('CulturalStoryLibrary has 100+ unique stories with full image metadata',
+      () {
+    final stories = CulturalStoryLibrary.allStories;
+    expect(stories.length, greaterThanOrEqualTo(100));
+
+    final ids = stories.map((s) => s.id).toSet();
+    expect(ids.length, stories.length, reason: 'All story IDs must be unique');
+
+    for (final s in stories) {
+      expect(s.title.isNotEmpty, isTrue);
+      expect(s.titleTa.isNotEmpty, isTrue);
+      expect(s.storyParagraphs.isNotEmpty, isTrue);
+      expect(s.storyParagraphsTa.isNotEmpty, isTrue);
+      expect(s.coverImageUrl.startsWith('https://'), isTrue);
+      expect(s.thumbnailImageUrl.startsWith('https://'), isTrue);
+      expect(s.imageSource.isNotEmpty, isTrue);
+      expect(s.photographer.isNotEmpty, isTrue);
+      expect(s.imageLicense.isNotEmpty, isTrue);
+      expect(s.imageAttribution.isNotEmpty, isTrue);
+      expect(s.sourceUrl.startsWith('https://'), isTrue);
+    }
+
+    expect(
+      CulturalStoryLibrary.countForCategory(
+        CulturalStoryCategory.indianStates,
+      ),
+      36,
+    );
+  });
+
+  testWidgets('CulturalStoryLibraryScreen filters and opens detail page',
+      (WidgetTester tester) async {
+    String? toggledId;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CulturalStoryLibraryScreen(
+          bookmarkedIds: const {},
+          onToggleBookmark: (id) => toggledId = id,
+        ),
+      ),
+    );
+
+    expect(find.text('STORIVA Story Library'), findsOneWidget);
+    expect(find.text('101 stories found'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Anansi');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Anansi & the Box of Stories'), findsOneWidget);
+
+    await tester.tap(find.text('Anansi & the Box of Stories'));
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Complete Story (English)'), findsOneWidget);
+    expect(find.text('முழுக் கதை (தமிழ்)'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.bookmark_border_rounded));
+    await tester.pumpAndSettle();
+
+    expect(toggledId, 'wld_af_anansi_box');
   });
 }

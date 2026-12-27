@@ -11,6 +11,7 @@ import '../widgets/historical_places_section.dart';
 import '../widgets/famous_personalities_section.dart';
 import '../widgets/traditional_arts_section.dart';
 import '../widgets/traditional_food_section.dart';
+import '../widgets/cultural_story_library_section.dart';
 
 /// Storiva Home screen featuring a cultural welcome message, interactive
 /// story categories, a featured spotlight, and curated heritage stories.
@@ -381,6 +382,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // 6. Traditional Stories (Folk Tales & Legends)
           const TraditionalStoriesSection(),
+
+          const SizedBox(height: 24),
+
+          // 6b. Expanded 101+ Global & Indian Cultural Story Library
+          CulturalStoryLibrarySection(
+            bookmarkedIds: widget.bookmarkedIds,
+            onToggleBookmark: widget.onToggleBookmark,
+          ),
 
           const SizedBox(height: 24),
 

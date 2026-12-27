@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
+import 'timeline_screen.dart';
+import 'trivia_screen.dart';
+import 'passport_screen.dart';
 
 /// Main bottom-navigation shell for Storiva.
 class HomeShell extends StatefulWidget {
@@ -39,24 +42,9 @@ class _HomeShellState extends State<HomeShell> {
         onToggleTheme: widget.onToggleTheme,
         isDarkMode: widget.isDarkMode,
       ),
-      const _SectionPlaceholder(
-        icon: Icons.timeline_outlined,
-        title: 'Heritage Timeline',
-        description:
-            'Chronological journey across Ancient, Classical, Medieval, and Living Heritage eras.',
-      ),
-      const _SectionPlaceholder(
-        icon: Icons.quiz_outlined,
-        title: 'Cultural Trivia',
-        description:
-            'Test your knowledge of world monuments, crafts, and living traditions.',
-      ),
-      _SectionPlaceholder(
-        icon: Icons.badge_outlined,
-        title: 'Heritage Passport',
-        description:
-            'You have ${_bookmarkedIds.length} saved cultural stories in your passport.',
-      ),
+      const TimelineScreen(),
+      const TriviaScreen(),
+      PassportScreen(bookmarkedCount: _bookmarkedIds.length),
     ];
 
     return Scaffold(
